@@ -1,0 +1,37 @@
+
+name: Build LivingNature3D JAR
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source ZIP
+        run: |
+          curl -L \
+          https://github.com/qiann9560-beep/LivingNature3D-Build/releases/download/v1.0/LivingNature3D_v2.0-stage4.zip \
+          -o source.zip
+
+      - name: Extract source
+        run: unzip source.zip
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build mod
+        working-directory: living-nature-3d-1024
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: LivingNature3D-JAR
+          path: living-nature-3d-1024/build/libs/*.jar
